@@ -92,209 +92,187 @@ function normalizeInput(value) {
     return input;
 }
 
-function extractCoordinates(input) {
-    const value = normalizeInput(input);
 
-    let hostname = "";
-
+function getHostname(value) {
     try {
         const url = new URL(/^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`);
-        hostname = url.hostname.toLowerCase();
+        return url.hostname.toLowerCase();
     } catch {
+        return "";
     }
-    
-    const isYandex =
-        hostname === "yandex.com" ||
-        hostname.endsWith(".yandex.com") ||
+}
+
+function isMapProvider(hostname, domain) {
+    return hostname === domain || hostname.endsWith(`.${domain}`);
+}
+
+function getMapProvider(hostname) {
+    if (
+        isMapProvider(hostname, "yandex.com") ||
         hostname.split(".").some((part, index, parts) =>
             part === "yandex" && index < parts.length - 1
-        );
+        )
+    ) {
+        return "yandex";
+    }
 
-    const isApple =
-        hostname === "apple.com" ||
-        hostname.endsWith(".apple.com") ||
+    if (
+        isMapProvider(hostname, "apple.com") ||
         hostname === "maps.apple" ||
-        hostname.endsWith(".maps.apple");
+        hostname.endsWith(".maps.apple")
+    ) {
+        return "apple";
+    }
 
-    const isOSM =
-        hostname === "openstreetmap.org" ||
-        hostname.endsWith(".openstreetmap.org") ||
-        hostname === "osm.org" ||
-        hostname.endsWith(".osm.org");
+    if (
+        isMapProvider(hostname, "openstreetmap.org") ||
+        isMapProvider(hostname, "osm.org")
+    ) {
+        return "osm";
+    }
 
-    const isNeshan =
-        hostname === "neshan.org" ||
-        hostname.endsWith(".neshan.org") ||
-        hostname === "nshn.ir" ||
-        hostname.endsWith(".nshn.ir");
+    if (
+        isMapProvider(hostname, "neshan.org") ||
+        isMapProvider(hostname, "nshn.ir")
+    ) {
+        return "neshan";
+    }
 
-    const isGoogle =
-        hostname === "goo.gl" ||
-        hostname.endsWith(".goo.gl") ||
-        hostname === "google.com" ||
-        hostname.endsWith(".google.com") ||
+    if (
+        isMapProvider(hostname, "goo.gl") ||
+        isMapProvider(hostname, "google.com") ||
         /^google\.[a-z]{2,3}(\.[a-z]{2,3})?$/.test(hostname) ||
         hostname.split(".").some((part, index, parts) =>
             part === "google" && index < parts.length - 1
-        );
-    
-    const isWaze = hostname === "waze.com" || hostname.endsWith(".waze.com");
+        )
+    ) {
+        return "google";
+    }
 
-    const isBalad = hostname === "balad.ir" || hostname.endsWith(".balad.ir");
+    if (isMapProvider(hostname, "waze.com")) {
+        return "waze";
+    }
 
-    const yandexMatch = value.match(/(?:https?:\/\/)?(?:www\.)?yandex\.(?:com|ru|com\.tr|by|kz|uz)\/maps\/[^?#]*(?:\?[^#]*)?/i);
+    if (isMapProvider(hostname, "balad.ir")) {
+        return "balad";
+    }
 
-    if (isYandex && yandexMatch) {
-        const queryMatch = yandexMatch[0].match(/[?&]ll=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i);
+    return null;
+}
 
-        if (queryMatch) {
-            const lng = Number(queryMatch[1]);
-            const lat = Number(queryMatch[2]);
+function createCoordinates(lat, lng) {
+    lat = Number(lat);
+    lng = Number(lng);
 
-            if (isValidCoordinates(lat, lng)) {
-                return { lat, lng };
-            }
+    return isValidCoordinates(lat, lng) ? { lat, lng } : null;
+}
+
+function extractYandexCoordinates(value) {
+    const match = value.match(/[?&]ll=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i);
+
+    if (!match) {
+        return null;
+    }
+
+    return createCoordinates(match[2], match[1]);
+}
+
+function extractAppleCoordinates(value) {
+    const match = value.match(/(?:[?&](?:coordinate|ll|q|center)=|@)(-?\d+(?:\.\d+)?)(?:,|%2C|%2c)\s*(-?\d+(?:\.\d+)?)/);
+    return match ? createCoordinates(match[1], match[2]) : null;
+}
+
+function extractOSMCoordinates(value) {
+    const lat = value.match(/[?&]mlat=(-?\d+(?:\.\d+)?)(?:&|#|$)/);
+    const lng = value.match(/[?&]mlon=(-?\d+(?:\.\d+)?)(?:&|#|$)/);
+    return lat && lng ? createCoordinates(lat[1], lng[1]) : null;
+}
+
+function extractNeshanCoordinates(value) {
+    const pathMatch = value.match(/\/maps\/share\/(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?:[/?#]|$)/i);
+
+    if (pathMatch) {
+        return createCoordinates(pathMatch[1], pathMatch[2]);
+    }
+
+    const hashMatch = value.match(/#c(-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?z)?(?:-\d+p)?/i);
+
+    return hashMatch ? createCoordinates(hashMatch[1], hashMatch[2]) : null;
+}
+
+function extractBaladCoordinates(value) {
+    const match = value.match(/[?&]latitude=(-?\d+(?:\.\d+))[^\s#]*?[?&]longitude=(-?\d+(?:\.\d+))/i);
+    return match ? createCoordinates(match[1], match[2]) : null;
+}
+
+function extractGoogleCoordinates(value) {
+    const match = value.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i) ||
+        value.match(/(?:[?&](?:q|query)=)(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i);
+
+    return match ? createCoordinates(match[1], match[2]) : null;
+}
+
+function extractWazeCoordinates(value) {
+    try {
+        const url = new URL(value);
+        const destination = url.searchParams.get("to");
+        const destinationMatch = destination ? destination.match(/^ll\.(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/i) : null;
+
+        if (destinationMatch) {
+            return createCoordinates(destinationMatch[1], destinationMatch[2]);
         }
+
+        const legacyLocation = url.searchParams.get("ll");
+        const legacyMatch = legacyLocation ? legacyLocation.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/) : null;
+
+        return legacyMatch ? createCoordinates(legacyMatch[1], legacyMatch[2]) : null;
+    } catch {
+        return null;
     }
+}
 
-    const appleMaps = isApple ? value.match(/(?:[?&](?:coordinate|ll|q|center)=|@)(-?\d+(?:\.\d+)?)(?:,|%2C|%2c)\s*(-?\d+(?:\.\d+)?)/) : null;
-
-    if (appleMaps) {
-        const lat = Number(appleMaps[1]);
-        const lng = Number(appleMaps[2]);
-        if (isValidCoordinates(lat, lng)) {
-            return { lat, lng };
-        }
-    }
-
-    const osmLatFirst = isOSM ? value.match(/[?&]mlat=(-?\d+(?:\.\d+)?)(?:&|#|$)/) : null;
-
-    const osmLonFirst = isOSM ? value.match(/[?&]mlon=(-?\d+(?:\.\d+)?)(?:&|#|$)/) : null;
-
-    if (osmLatFirst && osmLonFirst) {
-        const lat = Number(osmLatFirst[1]);
-        const lng = Number(osmLonFirst[1]);
-
-        if (isValidCoordinates(lat, lng)) {
-            return { lat, lng };
-        }
-    }
-
-    const neshanPath = isNeshan ? value.match(/\/maps\/share\/(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?:[/?#]|$)/i) : null;
-
-    if (neshanPath) {
-        const lat = Number(neshanPath[1]);
-        const lng = Number(neshanPath[2]);
-
-        if (isValidCoordinates(lat, lng)) {
-            return { lat, lng };
-        }
-    }
-
-    const neshanHash = isNeshan ? value.match(/#c(-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)(?:-\d+(?:\.\d+)?z)?(?:-\d+p)?/i) : null;
-
-    if (neshanHash) {
-        const lat = Number(neshanHash[1]);
-        const lng = Number(neshanHash[2]);
-
-        if (isValidCoordinates(lat, lng)) {
-            return { lat, lng };
-        }
-    }
-
-    const balad = isBalad ? value.match(/[?&]latitude=(-?\d+(?:\.\d+))[^\s#]*?[?&]longitude=(-?\d+(?:\.\d+))/i) : null;
-
-    if (balad) {
-        return {
-            lat: Number(balad[1]),
-            lng: Number(balad[2])
-        };
-    }
-
-    const googleAt = isGoogle ? value.match(/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i) : null;
-
-    if (googleAt) {
-        return {
-            lat: Number(googleAt[1]),
-            lng: Number(googleAt[2])
-        };
-    }
-
-    const googleQuery = isGoogle ? value.match(/(?:[?&](?:q|query)=)(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i) : null;
-
-    if (googleQuery) {
-        return {
-            lat: Number(googleQuery[1]),
-            lng: Number(googleQuery[2])
-        };
-    }
-
-    if (isWaze) {
-        try {
-            const wazeUrl = new URL(value);
-            const destination = wazeUrl.searchParams.get("to");
-            const destinationMatch = destination ? destination.match(/^ll\.(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/i) : null;
-
-            if (destinationMatch) {
-                const lat = Number(destinationMatch[1]);
-                const lng = Number(destinationMatch[2]);
-
-                if (isValidCoordinates(lat, lng)) {
-                    return { lat, lng };
-                }
-            }
-            const legacyLocation = wazeUrl.searchParams.get("ll");
-            const legacyMatch = legacyLocation ? legacyLocation.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/) : null;
-
-            if (legacyMatch) {
-                const lat = Number(legacyMatch[1]);
-                const lng = Number(legacyMatch[2]);
-
-                if (isValidCoordinates(lat, lng)) {
-                    return { lat, lng };
-                }
-            }
-        } catch {
-        }
-    }
-
+function extractGenericCoordinates(value) {
     const latLng = value.match(/(?:[?&]|^)(?:lat(?:itude)?|y)=(-?\d+(?:\.\d+)?)[^#]*?(?:[?&]|&)(?:lng|lon|longitude|x)=(-?\d+(?:\.\d+)?)/i);
 
     if (latLng) {
-        return {
-            lat: Number(latLng[1]),
-            lng: Number(latLng[2])
-        };
+        return createCoordinates(latLng[1], latLng[2]);
     }
 
     const lngLat = value.match(/(?:[?&]|^)(?:lng|lon|longitude|x)=(-?\d+(?:\.\d+)?)[^#]*?(?:[?&]|&)(?:lat(?:itude)?|y)=(-?\d+(?:\.\d+)?)/i);
 
     if (lngLat) {
-        return {
-            lat: Number(lngLat[2]),
-            lng: Number(lngLat[1])
-        };
+        return createCoordinates(lngLat[2], lngLat[1]);
     }
 
     const slashAt = value.match(/\/@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)/i);
 
     if (slashAt) {
-        return {
-            lat: Number(slashAt[1]),
-            lng: Number(slashAt[2])
-        };
+        return createCoordinates(slashAt[1], slashAt[2]);
     }
 
     const rawCoordinates = value.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/);
 
-    if (rawCoordinates) {
-        return {
-            lat: Number(rawCoordinates[1]),
-            lng: Number(rawCoordinates[2])
-        };
-    }
+    return rawCoordinates ? createCoordinates(rawCoordinates[1], rawCoordinates[2]) : null;
+}
 
-    return null;
+function extractCoordinates(input) {
+    const value = normalizeInput(input);
+    const hostname = getHostname(value);
+    const provider = getMapProvider(hostname);
+
+    const extractors = {
+        yandex: extractYandexCoordinates,
+        apple: extractAppleCoordinates,
+        osm: extractOSMCoordinates,
+        neshan: extractNeshanCoordinates,
+        balad: extractBaladCoordinates,
+        google: extractGoogleCoordinates,
+        waze: extractWazeCoordinates
+    };
+
+    const coordinates = extractors[provider]?.(value);
+
+    return coordinates || extractGenericCoordinates(value);
 }
 
 function isValidCoordinates(lat, lng) {
