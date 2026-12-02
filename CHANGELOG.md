@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Support Apple Maps
 - Support Yandex Maps
 - `.ghps` config
+- Statcounter script
 ### Changed
 - `extractCoordinates` function modified
 - Waze Live Map URL bug fixed
