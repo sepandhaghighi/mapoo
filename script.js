@@ -55,7 +55,7 @@ function resetOutputLinks() {
     previewExpandBtn.setAttribute("aria-label", "نمایش نقشه در اندازه بزرگ‌تر");
     previewExpandBtn.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
 
-    const links = [googleLink, wazeLink, neshanLink, baladLink, osmLink, appleLink, yandexLink];
+    const links = [googleLink, wazeLink, neshanLink, baladLink, osmLink, appleLink, yandexLink, bingLink];
 
     links.forEach(link => {
         link.href = "#";
@@ -288,6 +288,7 @@ function extractCoordinates(input) {
     const provider = getMapProvider(hostname);
 
     const extractors = {
+        bing: extractBingCoordinates,
         yandex: extractYandexCoordinates,
         apple: extractAppleCoordinates,
         osm: extractOSMCoordinates,
@@ -389,6 +390,8 @@ function createMapLinks(lat, lng) {
 
         yandex: `https://yandex.com/maps/?ll=${lng},${lat}&z=16&pt=${lng},${lat}`,
 
+        bing: `https://www.bing.com/maps/default.aspx?cp=${lat}~${lng}&lvl=16&style=r`,
+
     };
 }
 
@@ -400,6 +403,7 @@ function setOutputLinks(links) {
     osmLink.href = links.osm;
     appleLink.href = links.apple;
     yandexLink.href = links.yandex;
+    bingLink.href = links.bing;
 
     googleLink.classList.add("active");
     wazeLink.classList.add("active");
@@ -408,6 +412,7 @@ function setOutputLinks(links) {
     osmLink.classList.add("active");
     appleLink.classList.add("active");
     yandexLink.classList.add("active");
+    bingLink.classList.add("active");
 
     apps.classList.add("visible");
 }
