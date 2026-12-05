@@ -390,7 +390,7 @@ function createMapLinks(lat, lng) {
 
         yandex: `https://yandex.com/maps/?ll=${lng},${lat}&z=16&pt=${lng},${lat}`,
 
-        bing: `https://www.bing.com/maps/default.aspx?cp=${lat}~${lng}&lvl=16&style=r`,
+        bing: `https://www.bing.com/maps/default.aspx?cp=${lat}~${lng}&sp=point.${lat}_${lng}&lvl=16&style=r`,
 
     };
 }
