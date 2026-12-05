@@ -45,6 +45,7 @@ Mapoo is designed to make sharing and opening the same location across different
 Mapoo currently supports the following map services:
 
 * Google Maps
+* Bing Maps
 * Waze
 * Neshan
 * Balad
