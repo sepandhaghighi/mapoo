@@ -14,6 +14,7 @@ const baladLink = document.getElementById("balad-link");
 const osmLink = document.getElementById("osm-link");
 const appleLink = document.getElementById("apple-link");
 const yandexLink = document.getElementById("yandex-link");
+const bingLink = document.getElementById("bing-link");
 
 
 const historyList = document.getElementById("history-list");
@@ -157,6 +158,10 @@ function getMapProvider(hostname) {
         return "balad";
     }
 
+    if (isMapProvider(hostname, "bing.com")) {
+        return "bing";
+    }
+
     return null;
 }
 
@@ -165,6 +170,28 @@ function createCoordinates(lat, lng) {
     lng = Number(lng);
 
     return isValidCoordinates(lat, lng) ? { lat, lng } : null;
+}
+
+function extractBingCoordinates(value) {
+    try {
+        const url = new URL(value);
+        const center = url.searchParams.get("cp");
+
+        if (center) {
+            const match = center.match(/^(-?\d+(?:\.\d+)?)~(-?\d+(?:\.\d+)?)$/);
+
+            if (match) {
+                return createCoordinates(match[1], match[2]);
+            }
+        }
+
+        const point = url.searchParams.get("sp");
+        const match = point?.match(/point\.(-?\d+(?:\.\d+)?)_(-?\d+(?:\.\d+)?)/i);
+
+        return match ? createCoordinates(match[1], match[2]) : null;
+    } catch {
+        return null;
+    }
 }
 
 function extractYandexCoordinates(value) {
