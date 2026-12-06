@@ -14,6 +14,7 @@ const baladLink = document.getElementById("balad-link");
 const osmLink = document.getElementById("osm-link");
 const appleLink = document.getElementById("apple-link");
 const yandexLink = document.getElementById("yandex-link");
+const bingLink = document.getElementById("bing-link");
 
 
 const historyList = document.getElementById("history-list");
@@ -54,7 +55,7 @@ function resetOutputLinks() {
     previewExpandBtn.setAttribute("aria-label", "نمایش نقشه در اندازه بزرگ‌تر");
     previewExpandBtn.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
 
-    const links = [googleLink, wazeLink, neshanLink, baladLink, osmLink, appleLink, yandexLink];
+    const links = [googleLink, wazeLink, neshanLink, baladLink, osmLink, appleLink, yandexLink, bingLink];
 
     links.forEach(link => {
         link.href = "#";
@@ -157,6 +158,10 @@ function getMapProvider(hostname) {
         return "balad";
     }
 
+    if (isMapProvider(hostname, "bing.com")) {
+        return "bing";
+    }
+
     return null;
 }
 
@@ -165,6 +170,28 @@ function createCoordinates(lat, lng) {
     lng = Number(lng);
 
     return isValidCoordinates(lat, lng) ? { lat, lng } : null;
+}
+
+function extractBingCoordinates(value) {
+    try {
+        const url = new URL(value);
+        const center = url.searchParams.get("cp");
+
+        if (center) {
+            const match = center.match(/^(-?\d+(?:\.\d+)?)~(-?\d+(?:\.\d+)?)$/);
+
+            if (match) {
+                return createCoordinates(match[1], match[2]);
+            }
+        }
+
+        const point = url.searchParams.get("sp");
+        const match = point?.match(/point\.(-?\d+(?:\.\d+)?)_(-?\d+(?:\.\d+)?)/i);
+
+        return match ? createCoordinates(match[1], match[2]) : null;
+    } catch {
+        return null;
+    }
 }
 
 function extractYandexCoordinates(value) {
@@ -261,6 +288,7 @@ function extractCoordinates(input) {
     const provider = getMapProvider(hostname);
 
     const extractors = {
+        bing: extractBingCoordinates,
         yandex: extractYandexCoordinates,
         apple: extractAppleCoordinates,
         osm: extractOSMCoordinates,
@@ -362,6 +390,8 @@ function createMapLinks(lat, lng) {
 
         yandex: `https://yandex.com/maps/?ll=${lng},${lat}&z=16&pt=${lng},${lat}`,
 
+        bing: `https://www.bing.com/maps/default.aspx?cp=${lat}~${lng}&sp=point.${lat}_${lng}&lvl=16&style=r`,
+
     };
 }
 
@@ -373,6 +403,7 @@ function setOutputLinks(links) {
     osmLink.href = links.osm;
     appleLink.href = links.apple;
     yandexLink.href = links.yandex;
+    bingLink.href = links.bing;
 
     googleLink.classList.add("active");
     wazeLink.classList.add("active");
@@ -381,6 +412,7 @@ function setOutputLinks(links) {
     osmLink.classList.add("active");
     appleLink.classList.add("active");
     yandexLink.classList.add("active");
+    bingLink.classList.add("active");
 
     apps.classList.add("visible");
 }
