@@ -50,6 +50,7 @@ Mapoo currently supports the following map services:
 * Neshan
 * Balad
 * OpenStreetMap
+* OsmAnd
 * Apple Maps
 * Yandex Maps
 
