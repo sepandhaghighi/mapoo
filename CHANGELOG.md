@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ## [Unreleased]
 ### Added
 - Support Bing Maps
+- Support OsmAnd
 ### Changed
 - `README.md` updated
 ## [0.5] - 2026-12-04
