@@ -12,6 +12,7 @@ const wazeLink = document.getElementById("waze-link");
 const neshanLink = document.getElementById("neshan-link");
 const baladLink = document.getElementById("balad-link");
 const osmLink = document.getElementById("osm-link");
+const osmandLink = document.getElementById("osmand-link");
 const appleLink = document.getElementById("apple-link");
 const yandexLink = document.getElementById("yandex-link");
 const bingLink = document.getElementById("bing-link");
@@ -125,6 +126,10 @@ function getMapProvider(hostname) {
         return "apple";
     }
 
+    if (isMapProvider(hostname, "osmand.net")) {
+        return "osmand";
+    }
+
     if (
         isMapProvider(hostname, "openstreetmap.org") ||
         isMapProvider(hostname, "osm.org")
@@ -213,6 +218,27 @@ function extractOSMCoordinates(value) {
     const lat = value.match(/[?&]mlat=(-?\d+(?:\.\d+)?)(?:&|#|$)/);
     const lng = value.match(/[?&]mlon=(-?\d+(?:\.\d+)?)(?:&|#|$)/);
     return lat && lng ? createCoordinates(lat[1], lng[1]) : null;
+}
+
+function extractOsmAndCoordinates(value) {
+    try {
+        const url = new URL(value);
+        const pin = url.searchParams.get("pin");
+
+        if (pin) {
+            const match = pin.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/);
+
+            if (match) {
+                return createCoordinates(match[1], match[2]);
+            }
+        }
+
+        const match = url.hash.match(/^#\d+(?:\.\d+)?\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/);
+
+        return match ? createCoordinates(match[1], match[2]) : null;
+    } catch {
+        return null;
+    }
 }
 
 function extractNeshanCoordinates(value) {
