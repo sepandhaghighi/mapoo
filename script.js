@@ -12,6 +12,7 @@ const wazeLink = document.getElementById("waze-link");
 const neshanLink = document.getElementById("neshan-link");
 const baladLink = document.getElementById("balad-link");
 const osmLink = document.getElementById("osm-link");
+const osmandLink = document.getElementById("osmand-link");
 const appleLink = document.getElementById("apple-link");
 const yandexLink = document.getElementById("yandex-link");
 const bingLink = document.getElementById("bing-link");
@@ -55,7 +56,7 @@ function resetOutputLinks() {
     previewExpandBtn.setAttribute("aria-label", "نمایش نقشه در اندازه بزرگ‌تر");
     previewExpandBtn.innerHTML = '<i class="fa-solid fa-expand" aria-hidden="true"></i>';
 
-    const links = [googleLink, wazeLink, neshanLink, baladLink, osmLink, appleLink, yandexLink, bingLink];
+    const links = [googleLink, wazeLink, neshanLink, baladLink, osmLink, osmandLink, appleLink, yandexLink, bingLink];
 
     links.forEach(link => {
         link.href = "#";
@@ -123,6 +124,10 @@ function getMapProvider(hostname) {
         hostname.endsWith(".maps.apple")
     ) {
         return "apple";
+    }
+
+    if (isMapProvider(hostname, "osmand.net")) {
+        return "osmand";
     }
 
     if (
@@ -215,6 +220,27 @@ function extractOSMCoordinates(value) {
     return lat && lng ? createCoordinates(lat[1], lng[1]) : null;
 }
 
+function extractOsmAndCoordinates(value) {
+    try {
+        const url = new URL(value);
+        const pin = url.searchParams.get("pin");
+
+        if (pin) {
+            const match = pin.match(/^(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)$/);
+
+            if (match) {
+                return createCoordinates(match[1], match[2]);
+            }
+        }
+
+        const match = url.hash.match(/^#\d+(?:\.\d+)?\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)/);
+
+        return match ? createCoordinates(match[1], match[2]) : null;
+    } catch {
+        return null;
+    }
+}
+
 function extractNeshanCoordinates(value) {
     const pathMatch = value.match(/\/maps\/share\/(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)(?:[/?#]|$)/i);
 
@@ -292,6 +318,7 @@ function extractCoordinates(input) {
         yandex: extractYandexCoordinates,
         apple: extractAppleCoordinates,
         osm: extractOSMCoordinates,
+        osmand: extractOsmAndCoordinates,
         neshan: extractNeshanCoordinates,
         balad: extractBaladCoordinates,
         google: extractGoogleCoordinates,
@@ -386,6 +413,8 @@ function createMapLinks(lat, lng) {
 
         osm: `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`,
 
+        osmand: `https://osmand.net/map/?pin=${lat},${lng}#16/${lat}/${lng}`,
+
         apple: `https://maps.apple.com/?q=${lat},${lng}&ll=${lat},${lng}`,
 
         yandex: `https://yandex.com/maps/?ll=${lng},${lat}&z=16&pt=${lng},${lat}`,
@@ -401,6 +430,7 @@ function setOutputLinks(links) {
     neshanLink.href = links.neshan;
     baladLink.href = links.balad;
     osmLink.href = links.osm;
+    osmandLink.href = links.osmand;
     appleLink.href = links.apple;
     yandexLink.href = links.yandex;
     bingLink.href = links.bing;
@@ -410,6 +440,7 @@ function setOutputLinks(links) {
     neshanLink.classList.add("active");
     baladLink.classList.add("active");
     osmLink.classList.add("active");
+    osmandLink.classList.add("active");
     appleLink.classList.add("active");
     yandexLink.classList.add("active");
     bingLink.classList.add("active");
