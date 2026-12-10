@@ -176,6 +176,7 @@ main {
     font-family: inherit;
     white-space: nowrap;
     transition: background-color 0.2s;
+    margin: auto;
 }
 
 .close-result-btn:hover {
