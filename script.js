@@ -506,6 +506,7 @@ function saveHistory(lat, lng, name = "") {
     renderHistory();
 }
 
+
 function deleteHistoryItem(index) {
     const history = getHistory();
 
@@ -513,18 +514,26 @@ function deleteHistoryItem(index) {
         return;
     }
 
-    const shouldDelete = window.confirm("آیا از حذف این مورد از تاریخچه اطمینان دارید؟");
+    Swal.fire({
+        text: "آیا از حذف این مورد از تاریخچه اطمینان دارید؟",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "حذف",
+        cancelButtonText: "انصراف",
+        reverseButtons: true
+    }).then(result => {
+        if (!result.isConfirmed) {
+            return;
+        }
 
-    if (!shouldDelete) {
-        return;
-    }
+        history.splice(index, 1);
 
-    history.splice(index, 1);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(history));
-
-    renderHistory();
+        renderHistory();
+    });
 }
+
 
 function clearHistory() {
     const history = getHistory();
