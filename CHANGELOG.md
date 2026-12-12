@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Support OsmAnd
 ### Changed
 - `README.md` updated
+- Input section visibility updated after successful conversion
+- History section hidden while displaying conversion results
 ## [0.5] - 2026-12-04
 ### Added
 - Support Apple Maps

@@ -46,19 +46,26 @@
       <main>
         <div class="container">
 
-          <section class="card">
-            <label class="input-label" for="url-input">لینک نقشه یا مختصات جغرافیایی را وارد کنید</label>
-            <div class="input-row">
-              <input id="url-input" type="text" inputmode="url" autocomplete="off" placeholder="لینک نقشه یا مختصات جغرافیایی" dir="rtl"/>
-              <input id="name-input" type="text" autocomplete="off" placeholder="نام مکان (اختیاری)" dir="rtl" maxlength="100"/>
-              <button id="convert-btn" class="primary-btn" type="button">
-                <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
-                تبدیل
-              </button>
+          <section id="converter-card" class="card">
+            <div id="input-section">
+              <label class="input-label" for="url-input">لینک نقشه یا مختصات جغرافیایی را وارد کنید</label>
+              <div class="input-row">
+                <input id="url-input" type="text" inputmode="url" autocomplete="off" placeholder="لینک نقشه یا مختصات جغرافیایی" dir="rtl"/>
+                <input id="name-input" type="text" autocomplete="off" placeholder="نام مکان (اختیاری)" dir="rtl" maxlength="100"/>
+                <button id="convert-btn" class="primary-btn" type="button">
+                  <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+                  تبدیل
+                </button>
+              </div>
             </div>
 
             <div id="message" class="message"></div>
-
+            <div class="result-header">
+              <button id="close-result-btn" class="close-result-btn" type="button" aria-label="بازگشت به ورودی">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                بازگشت
+              </button>
+            </div>
             <div id="apps" class="apps">
               <div class="app-card">
                 <span class="app-name">Google Maps</span>
@@ -153,7 +160,7 @@
             </div>
           </section>
 
-          <section class="card">
+          <section id="history-card" class="card">
             <div class="section-header">
               <h2 class="section-title">تاریخچه</h2>
               <button id="clear-history-btn" class="clear-btn" type="button" disabled>

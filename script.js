@@ -4,6 +4,9 @@ const MAPOO_VERSION = "0.5";
 const urlInput = document.getElementById("url-input");
 const nameInput = document.getElementById("name-input");
 const convertBtn = document.getElementById("convert-btn");
+const converterCard = document.getElementById("converter-card");
+const historyCard = document.getElementById("history-card");
+const closeResultBtn = document.getElementById("close-result-btn");
 const message = document.getElementById("message");
 const apps = document.getElementById("apps");
 
@@ -72,6 +75,20 @@ function showMessage(text, type = "error") {
 function clearMessage() {
     message.textContent = "";
     message.className = "message";
+}
+
+function showResult() {
+    converterCard.classList.add("showing-result");
+    historyCard.hidden = true;
+}
+
+function closeResult() {
+    converterCard.classList.remove("showing-result");
+    historyCard.hidden = false;
+    clearMessage();
+    resetOutputLinks();
+    resetPageUrl();
+    urlInput.focus();
 }
 
 function normalizeInput(value) {
@@ -612,7 +629,7 @@ function renderHistory() {
 
             urlInput.value = `${lat}, ${lng}`;
             nameInput.value = item.name || "";
-
+            closeResult();
             clearMessage();
             resetOutputLinks();
             resetPageUrl();
@@ -735,6 +752,7 @@ function convertLink() {
     const locationLabel = name ? `«${name}»` : "مکان موردنظر";
     const formatted = formatCoordinates(lat, lng);
     showMessage(`${locationLabel} با موفقیت شناسایی شد. عرض جغرافیایی: ${formatted.lat}، طول جغرافیایی: ${formatted.lng}`, "success");
+    showResult();
 
 }
 
@@ -749,6 +767,7 @@ convertBtn.addEventListener("click", convertLink);
 });
 
 clearHistoryBtn.addEventListener("click", clearHistory);
+closeResultBtn.addEventListener("click", closeResult);
 renderAppVersion();
 resetOutputLinks();
 renderHistory();
