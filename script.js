@@ -542,15 +542,23 @@ function clearHistory() {
         return;
     }
 
-    const shouldDelete = window.confirm("آیا از حذف تمام موارد تاریخچه اطمینان دارید؟");
+    Swal.fire({
+        text: "آیا از حذف تمام موارد تاریخچه اطمینان دارید؟",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonText: "حذف همه",
+        cancelButtonText: "انصراف",
+        reverseButtons: true
+    }).then(result => {
+        if (!result.isConfirmed) {
+            return;
+        }
 
-    if (!shouldDelete) {
-        return;
-    }
-
-    localStorage.removeItem(STORAGE_KEY);
-    renderHistory();
+        localStorage.removeItem(STORAGE_KEY);
+        renderHistory();
+    });
 }
+
 
 function formatDate(timestamp) {
     try {
