@@ -2,7 +2,7 @@
 mention = "@osl-pr-reviewer review"
 allowed_users = ["sepandhaghighi"]
 max_diff_chars = 60000
-ignore_patterns = []
+ignore_patterns = ["libs/**", "*.min.js", "*.min.css"]
 
 [ai]
 provider = "openrouter"
