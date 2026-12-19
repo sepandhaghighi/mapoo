@@ -580,6 +580,18 @@ footer {
     outline-offset: 3px;
 }
 
+.swal2-popup,
+.swal2-title,
+.swal2-html-container,
+.swal2-confirm,
+.swal2-cancel {
+    font-family: "Vazirmatn", sans-serif;
+}
+
+.swal2-popup {
+    direction: rtl;
+}
+
 @media (max-width: 600px) {
 
     .container {

@@ -96,6 +96,7 @@ http://localhost:5010
 - [Vazirmatn Font](https://fonts.google.com/specimen/Vazirmatn)
 - [Font Awesome](https://fontawesome.com/) v7.2.0
 - [Leaflet](https://leafletjs.com/) v1.9.4
+- [SweetAlert2](https://sweetalert2.github.io/) v11.26.24
 
 ## Issues & Bug Reports
 

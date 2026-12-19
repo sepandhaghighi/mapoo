@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `README.md` updated
 - Input section visibility updated after successful conversion
 - History section hidden while displaying conversion results
+- Native browser confirmation dialogs replaced with SweetAlert2
 ## [0.5] - 2026-12-04
 ### Added
 - Support Apple Maps
