@@ -7,7 +7,6 @@ import codecs
 Failed = 0
 VERSION = "0.6"
 
-INDEX_ITEMS = ['<div class="version">Version {0}</div>']
 CHANGELOG_ITEMS = [
     "## [{0}]",
     "https://github.com/sepandhaghighi/mapoo/compare/v{0}...main",
@@ -15,14 +14,11 @@ CHANGELOG_ITEMS = [
 
 ISSUE_TEMPLATE_ITEMS = ["- Mapoo {0}"]
 SECURITY_ITEMS = ["| {0}           | :white_check_mark: |", "| < {0}         | :x:                |"]
-SERVICE_WORKER_ITEMS = ["mapoo-v{0}"]
 SCRIPT_ITEMS = ['MAPOO_VERSION = "{0}"']
 
 FILES = {
-    #"index.html": INDEX_ITEMS,
     "CHANGELOG.md": CHANGELOG_ITEMS,
     "SECURITY.md": SECURITY_ITEMS,
-    #"service-worker.js": SERVICE_WORKER_ITEMS,
     "script.js": SCRIPT_ITEMS,
     os.path.join(
         ".github",
