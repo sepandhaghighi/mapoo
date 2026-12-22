@@ -61,11 +61,12 @@ Mapoo currently supports the following map services:
 
 1. Open Mapoo.
 2. Paste a location link into the input field.
-3. Click **Convert**.
-4. Mapoo extracts the latitude and longitude coordinates.
-5. View the generated links and location preview.
-6. Click **Back** to return to the input section.
-7. Open the generated links using any of the supported map services.
+3. Choose whether to save the converted location in your history.
+4. Click **Convert**.
+5. Mapoo extracts the latitude and longitude coordinates.
+6. View the generated links and location preview.
+7. Click **Back** to return to the input section.
+8. Open the generated links using any of the supported map services.
 
 > [!NOTE]
 > Converted locations are saved in your browser's local history by default. You can disable this option using the checkbox before converting a location.
