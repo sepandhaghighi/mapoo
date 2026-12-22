@@ -774,7 +774,9 @@ function convertLink() {
 
     setOutputLinks(links);
     renderLocationPreview(lat, lng, name);
-    saveHistory(lat, lng, name);
+    if (saveLocationCheckbox.checked) {
+        saveHistory(lat, lng, name);
+    }
     updatePageUrl(lat, lng, name);
 
     const locationLabel = name ? `«${name}»` : "مکان موردنظر";
@@ -800,3 +802,14 @@ renderAppVersion();
 resetOutputLinks();
 renderHistory();
 loadLocationFromUrl();
+saveLocationCheckbox.addEventListener("change", () => {
+    const url = new URL(window.location.href);
+
+    if (saveLocationCheckbox.checked) {
+        url.searchParams.delete("save");
+    } else {
+        url.searchParams.set("save", "false");
+    }
+
+    window.history.replaceState(window.history.state, "", url);
+});
