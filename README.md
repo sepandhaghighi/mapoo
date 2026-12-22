@@ -38,6 +38,8 @@ Mapoo is designed to make sharing and opening the same location across different
 * Responsive design for desktop and mobile devices
 * No backend or server-side processing required
 * Store conversion history locally using browser `localStorage`
+* Optionally save converted locations to browser history
+* Control location saving through URL query parameters
 
 
 ## Supported Services
@@ -65,7 +67,11 @@ Mapoo currently supports the following map services:
 6. Click **Back** to return to the input section.
 7. Open the generated links using any of the supported map services.
 
-Converted locations are automatically saved in your browser's local history. You can reuse or delete saved locations at any time.
+> [!NOTE]
+> Converted locations are saved in your browser's local history by default. You can disable this option using the checkbox before converting a location.
+
+> [!NOTE]
+> Saved locations can be reused or deleted individually. You can also clear the entire conversion history.
 
 
 
