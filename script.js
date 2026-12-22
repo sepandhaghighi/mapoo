@@ -395,6 +395,10 @@ function resetPageUrl() {
 function loadLocationFromUrl() {
     const params = new URLSearchParams(window.location.search);
 
+    const saveLocation = params.get("save");
+
+    saveLocationCheckbox.checked = !["false", "0"].includes(saveLocation?.toLowerCase());
+
     if (!params.has("lat") || !params.has("lng")) {
         return;
     }
