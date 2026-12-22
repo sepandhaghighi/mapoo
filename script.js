@@ -3,6 +3,7 @@ const MAPOO_VERSION = "0.6";
 
 const urlInput = document.getElementById("url-input");
 const nameInput = document.getElementById("name-input");
+const saveLocationCheckbox = document.getElementById("save-location-checkbox");
 const convertBtn = document.getElementById("convert-btn");
 const converterCard = document.getElementById("converter-card");
 const historyCard = document.getElementById("history-card");
@@ -370,6 +371,12 @@ function updatePageUrl(lat, lng, name = "") {
         url.searchParams.set("name", normalizedName);
     } else {
         url.searchParams.delete("name");
+    }
+
+    if (saveLocationCheckbox.checked) {
+        url.searchParams.delete("save");
+    } else {
+        url.searchParams.set("save", "false");
     }
 
     window.history.replaceState(window.history.state, "", url);
