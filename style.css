@@ -132,6 +132,35 @@ main {
     gap: 10px;
 }
 
+.save-location-option {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.save-location-option label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 13px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.save-location-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.save-location-option input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
 #input-section {
     display: block;
 }
