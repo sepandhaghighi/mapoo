@@ -428,6 +428,12 @@ function loadLocationFromUrl() {
 
     urlInput.value = `${lat}, ${lng}`;
     nameInput.value = name;
+
+    const autoConvert = ["true", "1"].includes(params.get("auto")?.toLowerCase());
+
+    if (autoConvert) {
+        convertLink();
+    }
 }
 
 function createMapLinks(lat, lng) {
