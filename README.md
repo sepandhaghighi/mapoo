@@ -40,6 +40,7 @@ Mapoo is designed to make sharing and opening the same location across different
 * Store conversion history locally using browser `localStorage`
 * Optionally save converted locations to browser history
 * Control location saving through URL query parameters
+* Automatically convert shared locations on load via URL query parameter
 
 
 ## Supported Services
