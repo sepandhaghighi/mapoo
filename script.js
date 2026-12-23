@@ -388,6 +388,7 @@ function resetPageUrl() {
     url.searchParams.delete("lat");
     url.searchParams.delete("lng");
     url.searchParams.delete("name");
+    url.searchParams.delete("auto");
 
     window.history.replaceState(window.history.state, "", url);
 }
