@@ -3,6 +3,7 @@ const MAPOO_VERSION = "0.6";
 
 const urlInput = document.getElementById("url-input");
 const nameInput = document.getElementById("name-input");
+const saveLocationCheckbox = document.getElementById("save-location-checkbox");
 const convertBtn = document.getElementById("convert-btn");
 const converterCard = document.getElementById("converter-card");
 const historyCard = document.getElementById("history-card");
@@ -372,6 +373,12 @@ function updatePageUrl(lat, lng, name = "") {
         url.searchParams.delete("name");
     }
 
+    if (saveLocationCheckbox.checked) {
+        url.searchParams.delete("save");
+    } else {
+        url.searchParams.set("save", "false");
+    }
+
     window.history.replaceState(window.history.state, "", url);
 }
 
@@ -387,6 +394,10 @@ function resetPageUrl() {
 
 function loadLocationFromUrl() {
     const params = new URLSearchParams(window.location.search);
+
+    const saveLocation = params.get("save");
+
+    saveLocationCheckbox.checked = !["false", "0"].includes(saveLocation?.toLowerCase());
 
     if (!params.has("lat") || !params.has("lng")) {
         return;
@@ -763,7 +774,9 @@ function convertLink() {
 
     setOutputLinks(links);
     renderLocationPreview(lat, lng, name);
-    saveHistory(lat, lng, name);
+    if (saveLocationCheckbox.checked) {
+        saveHistory(lat, lng, name);
+    }
     updatePageUrl(lat, lng, name);
 
     const locationLabel = name ? `«${name}»` : "مکان موردنظر";
@@ -789,3 +802,14 @@ renderAppVersion();
 resetOutputLinks();
 renderHistory();
 loadLocationFromUrl();
+saveLocationCheckbox.addEventListener("change", () => {
+    const url = new URL(window.location.href);
+
+    if (saveLocationCheckbox.checked) {
+        url.searchParams.delete("save");
+    } else {
+        url.searchParams.set("save", "false");
+    }
+
+    window.history.replaceState(window.history.state, "", url);
+});
