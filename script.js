@@ -388,6 +388,7 @@ function resetPageUrl() {
     url.searchParams.delete("lat");
     url.searchParams.delete("lng");
     url.searchParams.delete("name");
+    url.searchParams.delete("auto");
 
     window.history.replaceState(window.history.state, "", url);
 }
@@ -427,6 +428,12 @@ function loadLocationFromUrl() {
 
     urlInput.value = `${lat}, ${lng}`;
     nameInput.value = name;
+
+    const autoConvert = ["true", "1"].includes(params.get("auto")?.toLowerCase());
+
+    if (autoConvert) {
+        convertLink();
+    }
 }
 
 function createMapLinks(lat, lng) {
