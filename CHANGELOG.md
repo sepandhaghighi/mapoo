@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 ### Added
+- Share button
 - Option to enable or disable saving converted locations
 - Automatic conversion on load via `auto` URL query parameter
 ### Changed
