@@ -141,7 +141,6 @@ function renderAppVersion() {
 
 function resetOutputLinks() {
     currentShareLocation = null;
-    shareResultBtn.disabled = true;
 
     apps.classList.remove("visible");
 
@@ -872,7 +871,6 @@ function convertLink() {
     const links = createMapLinks(lat, lng);
 
     currentShareLocation = { lat, lng, name };
-    shareResultBtn.disabled = false;
 
     setOutputLinks(links);
     renderLocationPreview(lat, lng, name);
