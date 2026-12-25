@@ -8,6 +8,7 @@ const convertBtn = document.getElementById("convert-btn");
 const converterCard = document.getElementById("converter-card");
 const historyCard = document.getElementById("history-card");
 const closeResultBtn = document.getElementById("close-result-btn");
+const shareResultBtn = document.getElementById("share-result-btn");
 const message = document.getElementById("message");
 const apps = document.getElementById("apps");
 
@@ -32,6 +33,94 @@ const previewExpandBtn = document.getElementById("preview-expand-btn");
 
 let previewMap = null;
 let previewMarker = null;
+let currentShareLocation = null;
+
+function buildShareUrl(lat, lng, name = "") {
+    const url = new URL(window.location.href);
+
+    url.search = "";
+    url.searchParams.set("lat", String(lat));
+    url.searchParams.set("lng", String(lng));
+
+    const normalizedName = String(name).trim().slice(0, 100);
+    if (normalizedName) {
+        url.searchParams.set("name", normalizedName);
+    }
+
+    if (!saveLocationCheckbox.checked) {
+        url.searchParams.set("save", "false");
+    }
+
+    url.searchParams.set("auto", "true");
+
+    return url.toString();
+}
+
+async function copyTextToClipboard(text) {
+    if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+    }
+
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.select();
+
+    try {
+        return document.execCommand("copy");
+    } finally {
+        document.body.removeChild(textarea);
+    }
+}
+
+async function shareCurrentLocation() {
+    if (!currentShareLocation) {
+        return;
+    }
+
+    const { lat, lng, name } = currentShareLocation;
+    const shareUrl = buildShareUrl(lat, lng, name);
+    const title = name ? `مپو | ${name}` : "مپو | موقعیت مکانی";
+    const text = name
+        ? `موقعیت «${name}» در مپو:`
+        : "موقعیت مکانی در مپو:";
+
+    if (navigator.share) {
+        try {
+            await navigator.share({ title, text, url: shareUrl });
+            return;
+        } catch (error) {
+            if (error?.name === "AbortError") {
+                return;
+            }
+        }
+    }
+
+    try {
+        const copied = await copyTextToClipboard(shareUrl);
+        if (!copied) {
+            throw new Error("Clipboard copy failed");
+        }
+
+        Swal.fire({
+            text: "لینک اشتراک‌گذاری کپی شد.",
+            icon: "success",
+            confirmButtonText: "باشه",
+            timer: 2000,
+            timerProgressBar: true
+        });
+    } catch {
+        Swal.fire({
+            text: "امکان اشتراک‌گذاری یا کپی خودکار لینک وجود ندارد.",
+            icon: "error",
+            confirmButtonText: "باشه"
+        });
+    }
+}
 
 function toPersianDigits(value) {
     return String(value)
@@ -51,6 +140,8 @@ function renderAppVersion() {
 }
 
 function resetOutputLinks() {
+    currentShareLocation = null;
+
     apps.classList.remove("visible");
 
     locationPreview.hidden = true;
@@ -779,6 +870,8 @@ function convertLink() {
 
     const links = createMapLinks(lat, lng);
 
+    currentShareLocation = { lat, lng, name };
+
     setOutputLinks(links);
     renderLocationPreview(lat, lng, name);
     if (saveLocationCheckbox.checked) {
@@ -805,6 +898,7 @@ convertBtn.addEventListener("click", convertLink);
 
 clearHistoryBtn.addEventListener("click", clearHistory);
 closeResultBtn.addEventListener("click", closeResult);
+shareResultBtn.addEventListener("click", shareCurrentLocation);
 renderAppVersion();
 resetOutputLinks();
 renderHistory();

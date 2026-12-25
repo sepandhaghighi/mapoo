@@ -190,7 +190,8 @@ main {
     margin-bottom: 16px;
 }
 
-.close-result-btn {
+.close-result-btn,
+.share-result-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -208,11 +209,13 @@ main {
     margin: auto;
 }
 
-.close-result-btn:hover {
+.close-result-btn:hover,
+.share-result-btn:hover {
     background: #e2e8f0;
 }
 
-.close-result-btn:focus-visible {
+.close-result-btn:focus-visible,
+.share-result-btn:focus-visible {
     outline: 2px solid #2563eb;
     outline-offset: 3px;
 }
