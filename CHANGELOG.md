@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Changed
 - `README.md` updated
 - `loadLocationFromUrl` function modified
+- `extractBaladCoordinates` function query parameter matching bug fixed
 - `resetPageUrl` function modified
 ## [0.6] - 2026-12-20
 ### Added
