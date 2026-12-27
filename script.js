@@ -363,8 +363,8 @@ function extractNeshanCoordinates(value) {
 }
 
 function extractBaladCoordinates(value) {
-    const lat = value.match(/[?&]latitude=(-?\d+(?:\.\d+)?)(?:&|#|$)/i);
-    const lng = value.match(/[?&]longitude=(-?\d+(?:\.\d+)?)(?:&|#|$)/i);
+    const lat = value.match(/[?&]latitude=(-?\d+(?:\.\d+)?)(?![\d.])/i);
+    const lng = value.match(/[?&]longitude=(-?\d+(?:\.\d+)?)(?![\d.])/i);
     return lat && lng ? createCoordinates(lat[1], lng[1]) : null;
 }
 
