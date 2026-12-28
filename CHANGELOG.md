@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - `loadLocationFromUrl` function modified
 - `extractBaladCoordinates` function query parameter matching bug fixed
 - `resetPageUrl` function modified
+- `updatePageUrl` function modified
 ## [0.6] - 2026-12-20
 ### Added
 - Support Bing Maps

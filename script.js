@@ -451,6 +451,14 @@ function isValidCoordinates(lat, lng) {
     );
 }
 
+function syncSaveParam(url) {
+    if (saveLocationCheckbox.checked) {
+        url.searchParams.delete("save");
+    } else {
+        url.searchParams.set("save", "false");
+    }
+}
+
 function updatePageUrl(lat, lng, name = "") {
     const url = new URL(window.location.href);
 
@@ -465,11 +473,7 @@ function updatePageUrl(lat, lng, name = "") {
         url.searchParams.delete("name");
     }
 
-    if (saveLocationCheckbox.checked) {
-        url.searchParams.delete("save");
-    } else {
-        url.searchParams.set("save", "false");
-    }
+    syncSaveParam(url);
 
     window.history.replaceState(window.history.state, "", url);
 }
@@ -907,11 +911,7 @@ loadLocationFromUrl();
 saveLocationCheckbox.addEventListener("change", () => {
     const url = new URL(window.location.href);
 
-    if (saveLocationCheckbox.checked) {
-        url.searchParams.delete("save");
-    } else {
-        url.searchParams.set("save", "false");
-    }
+    syncSaveParam(url);
 
     window.history.replaceState(window.history.state, "", url);
 });
