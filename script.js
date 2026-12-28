@@ -183,6 +183,10 @@ function closeResult() {
     urlInput.focus();
 }
 
+function normalizeName(value) {
+    return String(value ?? "").trim().slice(0, 100);
+}
+
 function normalizeInput(value) {
     let input = value.trim();
 
