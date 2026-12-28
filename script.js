@@ -42,7 +42,7 @@ function buildShareUrl(lat, lng, name = "") {
     url.searchParams.set("lat", String(lat));
     url.searchParams.set("lng", String(lng));
 
-    const normalizedName = String(name).trim().slice(0, 100);
+    const normalizedName = normalizeName(name);
     if (normalizedName) {
         url.searchParams.set("name", normalizedName);
     }
@@ -469,7 +469,7 @@ function updatePageUrl(lat, lng, name = "") {
     url.searchParams.set("lat", String(lat));
     url.searchParams.set("lng", String(lng));
 
-    const normalizedName = String(name).trim().slice(0, 100);
+    const normalizedName = normalizeName(name);
 
     if (normalizedName) {
         url.searchParams.set("name", normalizedName);
@@ -519,7 +519,7 @@ function loadLocationFromUrl() {
 
     const lat = Number(latValue);
     const lng = Number(lngValue);
-    const name = (params.get("name") || "").trim().slice(0, 100);
+    const name = normalizeName(params.get("name"));
 
     if (!isValidCoordinates(lat, lng)) {
         showMessage("مختصات واردشده در لینک معتبر نیست.");
@@ -601,7 +601,7 @@ function saveHistory(lat, lng, name = "") {
 
     const normalizedLat = normalizeCoordinate(lat);
     const normalizedLng = normalizeCoordinate(lng);
-    const normalizedName = String(name).trim().slice(0, 100);
+    const normalizedName = normalizeName(name);
 
     history = history.filter(item => {
         return !(
@@ -856,7 +856,7 @@ function convertLink() {
     resetOutputLinks();
 
     const input = urlInput.value.trim();
-    const name = nameInput.value.trim();
+    const name = normalizeName(nameInput.value);
 
     if (!input) {
         showMessage("لطفاً لینک نقشه یا مختصات جغرافیایی را وارد کنید.");
