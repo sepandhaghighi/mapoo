@@ -577,6 +577,10 @@ function setOutputLinks(links) {
             link.href = href;
             link.classList.add("active");
         }
+        else {
+            link.href = "#";
+            link.classList.remove("active");
+        }
     });
 
     apps.classList.add("visible");
