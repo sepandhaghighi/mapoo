@@ -560,25 +560,22 @@ function createMapLinks(lat, lng) {
 }
 
 function setOutputLinks(links) {
-    googleLink.href = links.google;
-    wazeLink.href = links.waze;
-    neshanLink.href = links.neshan;
-    baladLink.href = links.balad;
-    osmLink.href = links.osm;
-    osmandLink.href = links.osmand;
-    appleLink.href = links.apple;
-    yandexLink.href = links.yandex;
-    bingLink.href = links.bing;
+    const entries = [
+        [googleLink, links.google],
+        [wazeLink, links.waze],
+        [neshanLink, links.neshan],
+        [baladLink, links.balad],
+        [osmLink, links.osm],
+        [osmandLink, links.osmand],
+        [appleLink, links.apple],
+        [yandexLink, links.yandex],
+        [bingLink, links.bing]
+    ];
 
-    googleLink.classList.add("active");
-    wazeLink.classList.add("active");
-    neshanLink.classList.add("active");
-    baladLink.classList.add("active");
-    osmLink.classList.add("active");
-    osmandLink.classList.add("active");
-    appleLink.classList.add("active");
-    yandexLink.classList.add("active");
-    bingLink.classList.add("active");
+    entries.forEach(([link, href]) => {
+        link.href = href;
+        link.classList.add("active");
+    });
 
     apps.classList.add("visible");
 }
