@@ -573,8 +573,10 @@ function setOutputLinks(links) {
     ];
 
     entries.forEach(([link, href]) => {
-        link.href = href;
-        link.classList.add("active");
+        if (href) {
+            link.href = href;
+            link.classList.add("active");
+        }
     });
 
     apps.classList.add("visible");
