@@ -173,13 +173,16 @@
 
           <section id="history-card" class="card">
             <div class="section-header">
-              <h2 class="section-title">تاریخچه</h2>
+              <button id="toggle-history-btn" class="history-toggle-btn" type="button" aria-expanded="false" aria-controls="history-list">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                <h2 class="section-title">تاریخچه</h2>
+              </button>
               <button id="clear-history-btn" class="clear-btn" type="button" disabled>
                 <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
                 حذف همه
               </button>
             </div>
-            <div id="history-list" class="history-list"></div>
+            <div id="history-list" class="history-list" hidden></div>
           </section>
         </div>
       </main>
