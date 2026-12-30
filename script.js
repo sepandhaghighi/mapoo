@@ -36,9 +36,9 @@ let previewMap = null;
 let previewMarker = null;
 let currentShareLocation = null;
 
-function setHistoryExpanded(expanded) {
-    historyList.hidden = !expanded;
-    toggleHistoryBtn.setAttribute("aria-expanded", String(expanded));
+function toggleHistory() {
+    historyList.hidden = !historyList.hidden;
+    toggleHistoryBtn.setAttribute("aria-expanded", String(!historyList.hidden));
 }
 
 function buildShareUrl(lat, lng, name = "") {
@@ -914,9 +914,7 @@ convertBtn.addEventListener("click", convertLink);
     });
 });
 
-toggleHistoryBtn.addEventListener("click", () => {
-    setHistoryExpanded(toggleHistoryBtn.getAttribute("aria-expanded") !== "true");
-});
+toggleHistoryBtn.addEventListener("click", toggleHistory);
 clearHistoryBtn.addEventListener("click", clearHistory);
 closeResultBtn.addEventListener("click", closeResult);
 shareResultBtn.addEventListener("click", shareCurrentLocation);
