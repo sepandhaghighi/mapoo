@@ -24,6 +24,7 @@ const bingLink = document.getElementById("bing-link");
 
 
 const historyList = document.getElementById("history-list");
+const toggleHistoryBtn = document.getElementById("toggle-history-btn");
 const clearHistoryBtn = document.getElementById("clear-history-btn");
 const appVersion = document.getElementById("app-version");
 
@@ -34,6 +35,11 @@ const previewExpandBtn = document.getElementById("preview-expand-btn");
 let previewMap = null;
 let previewMarker = null;
 let currentShareLocation = null;
+
+function toggleHistory() {
+    historyList.hidden = !historyList.hidden;
+    toggleHistoryBtn.setAttribute("aria-expanded", String(!historyList.hidden));
+}
 
 function buildShareUrl(lat, lng, name = "") {
     const url = new URL(window.location.href);
@@ -908,6 +914,7 @@ convertBtn.addEventListener("click", convertLink);
     });
 });
 
+toggleHistoryBtn.addEventListener("click", toggleHistory);
 clearHistoryBtn.addEventListener("click", clearHistory);
 closeResultBtn.addEventListener("click", closeResult);
 shareResultBtn.addEventListener("click", shareCurrentLocation);

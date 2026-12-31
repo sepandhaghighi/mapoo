@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 - Option to enable or disable saving converted locations
 - Automatic conversion on load via `auto` URL query parameter
 - `normalizeName` function
+- `toggleHistory` function
 ### Changed
 - `README.md` updated
 - `loadLocationFromUrl` function modified
